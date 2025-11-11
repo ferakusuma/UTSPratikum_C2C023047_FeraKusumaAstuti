@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Keamanan Web - UTS</title>
+    <style>
+        /* Gaya Dasar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5; /* Latar belakang lebih lembut */
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Judul */
+        h1 {
+            color: #1976D2; /* Biru material */
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 2.2em;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        /* Bagian Utama (Safe/Vulnerable) */
+        .section-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin-top: 30px;
+            border-radius: 8px 8px 0 0;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+        }
+        .safe .section-header {
+            background-color: #28a745; /* Hijau kuat */
+        }
+        .vulnerable .section-header {
+            background-color: #dc3545; /* Merah kuat */
+        }
+        
+        /* Tabel */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        /* Tautan File */
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .file-list li {
+            margin-bottom: 6px;
+        }
+        .file-link {
+            text-decoration: none;
+            color: #1976D2;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+            display: inline-block;
+            font-family: monospace;
+            background-color: #e3f2fd;
+        }
+        .file-link:hover {
+            background-color: #1976D2;
+            color: white;
+        }
+        
+        /* Sel Fitur */
+        .feature-cell {
+            font-weight: bold;
+            color: #555;
+            width: 25%;
+        }
+        .status-safe {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-vul {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Dashboard Perbandingan Keamanan Web 🛡️</h1>
+    <p class="subtitle">Proyek UTS - Membandingkan Implementasi Kode Aman vs. Rentan</p>
+
+    <div class="safe">
+        <div class="section-header">✅ Implementasi Kode Aman (aman)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Kategori Keamanan / Fitur</th>
+                    <th style="width: 15%;">Status</th>
+                    <th>File yang Tersedia (Klik untuk Mengakses)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-cell">Broken Access Control (BAC)</td>
+                    <td class="status-safe">AMAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="aman/bac/create.php" class="file-link">aman/bac/create.php</a></li>
+                            <li><a href="aman/bac/delete.php" class="file-link">aman/bac/delete.php</a></li>
+                            <li><a href="aman/bac/edit.php" class="file-link">aman/bac/edit.php</a></li>
+                            <li><a href="aman/bac/list.php" class="file-link">aman/bac/list.php</a></li>
+                            <li><a href="aman/bac/view.php" class="file-link">aman/bac/view.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">File Upload</td>
+                    <td class="status-safe">AMAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="aman/fileUpload/artikel_safe.php" class="file-link">aman/fileUpload/artikel_safe.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">SQL Injection (sqli)</td>
+                    <td class="status-safe">AMAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="aman/sqli/create_user_safe.php" class="file-link">aman/sqli/create_user_safe.php</a></li>
+                            <li><a href="aman/sqli/login_safe.php" class="file-link">aman/sqli/login_safe.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">Cross-Site Scripting (XSS)</td>
+                    <td class="status-safe">AMAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="aman/xss/post_safe.php" class="file-link">aman/xss/post_safe.php</a></li>
+                            <li><a href="aman/xss/search_safe.php" class="file-link">aman/xss/search_safe.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="vulnerable">
+        <div class="section-header">🚨 Implementasi Kode Rentan (rentan)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Kategori Keamanan / Fitur</th>
+                    <th style="width: 15%;">Status</th>
+                    <th>File yang Tersedia (Klik untuk Mengakses)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-cell">Broken Access Control (BAC)</td>
+                    <td class="status-vul">RENTAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="rentan/bac/create.php" class="file-link">rentan/bac/create.php</a></li>
+                            <li><a href="rentan/bac/delete.php" class="file-link">rentan/bac/delete.php</a></li>
+                            <li><a href="rentan/bac/edit.php" class="file-link">rentan/bac/edit.php</a></li>
+                            <li><a href="rentan/bac/list.php" class="file-link">rentan/bac/list.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">File Upload</td>
+                    <td class="status-vul">RENTAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="rentan/fileUpload/artikel_vul.php" class="file-link">rentan/fileUpload/artikel_vul.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">SQL Injection (sqli)</td>
+                    <td class="status-vul">RENTAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="rentan/sqli/create_user_vul.php" class="file-link">rentan/sqli/create_user_vul.php</a></li>
+                            <li><a href="rentan/sqli/login_vul.php" class="file-link">rentan/sqli/login_vul.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="feature-cell">Cross-Site Scripting (XSS)</td>
+                    <td class="status-vul">RENTAN</td>
+                    <td>
+                        <ul class="file-list">
+                            <li><a href="rentan/xss/post_vul.php" class="file-link">rentan/xss/post_vul.php</a></li>
+                            <li><a href="rentan/xss/search_vul.php" class="file-link">rentan/xss/search_vul.php</a></li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
